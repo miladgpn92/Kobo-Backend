@@ -1,0 +1,84 @@
+﻿
+@using Web.Pages.Template.Components.ViewComponents;
+@model TestimonialVCModel
+
+
+@if(Model.Style == 0)
+{
+    <div class="testimonial-wrapper-box">
+        <div class="testimonial-wrapper">
+            <div class="swiper testimonial-slider-active has_fade_anim" data-fade-from="right" data-delay="0.45">
+                <div class="swiper-wrapper">
+                    @foreach (var item in Model.Items)
+                    {
+                        <div class="swiper-slide">
+                            <vc:testimonial-cart name="@item.FullName" desc="@item.Description" pic="@item.PicUrl" company="@item.Company"></vc:testimonial-cart>
+                        </div>
+                    }
+                </div>
+            </div>
+            <div class="slider-nav">
+                <div class="testimonial-button-prev nav-icon">
+                    <i class="fa-solid fa-arrow-left"></i>
+                </div>
+                <div class="testimonial-button-next nav-icon">
+                    <i class="fa-solid fa-arrow-right"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+else
+{
+
+    <div class="testimonial-wrapper-box">
+        <div class="testimonial-wrapper">
+            <div class="swiper testimonial-slider">
+                <div class="swiper-wrapper">
+                        @foreach (var item in Model.Items)
+                    {
+                        <div class="swiper-slide">
+                            <div class="testimonial-item">
+                                <div class="content">
+                                    <div class="icon">
+                                        <img class="quote-icon show-light" src="~/Template/assets/imgs/icon/quote-5.webp" alt="Quote Icon">
+                                        <img class="quote-icon show-dark" src="~/Template/assets/imgs/icon/quote-5-light.webp"
+                                             alt="Quote Icon">
+                                    </div>
+                                    <div class="text-wrapper">
+                                        <p class="text">
+
+                                            @item.Description
+
+                                        </p>
+                                    </div>
+                                    <div class="author">
+                                        <div class="meta">
+                                            <span class="post">@item.Company</span>
+                                            -
+                                            <span class="name">@item.FullName  ‌  </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    }
+                </div>
+            </div>
+        </div>
+        <div class="slider-nav">
+            <div class="testimonial-button-prev nav-icon">
+                <img class="show-light" src="~/Template/assets/imgs/icon/angle-left.webp" alt="icon">
+                <img class="show-dark" src="~/Template/assets/imgs/icon/angle-left-light.webp" alt="icon">
+            </div>
+            <div class="testimonial-button-next nav-icon">
+                <img class="show-light" src="~/Template/assets/imgs/icon/angle-right.webp" alt="icon">
+                <img class="show-dark" src="~/Template/assets/imgs/icon/angle-right-light.webp" alt="icon">
+            </div>
+        </div>
+    </div>
+
+
+}
+

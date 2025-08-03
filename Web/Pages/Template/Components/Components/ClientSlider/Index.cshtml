@@ -1,0 +1,34 @@
+﻿@using SharedModels.Dtos.Shared;
+@model List<ClientSelectDto>
+
+<!-- clients area start  -->
+<div class="container-hd">
+    <div class="clients-area">
+        <div class="container">
+            <div class="clients-area-inner">
+                <div class="shape-1">
+                    <img src="~/Template/assets/imgs/shape/img-s-65.webp" alt="shape">
+                </div>
+                <div class="client-slider has_fade_anim">
+                    <div class="swiper client-slider-active">
+                        <div class="swiper-wrapper">
+
+                            @foreach (var item in Model)
+                            {
+
+                                <div class="swiper-slide">
+                                    <div class="client-box">
+                                        <img src="@item.PicUrlLight" alt="@item.Title">
+                                    </div>
+                                </div>
+                            }
+
+                          
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- clients area end  -->

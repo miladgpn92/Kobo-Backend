@@ -1,0 +1,247 @@
+﻿@page
+@using Web.Pages.Template.Components.CommonComponent.AdminBar;
+@model Web.Pages.AboutUsModel
+@{
+List<BreadcrumbItem> breadcrumbItems = new List<BreadcrumbItem>()
+        {
+        new BreadcrumbItem()
+        {
+        Title="39",
+        Link="#"
+        }
+        };
+
+        List<AdminBarCustomModel>? Custom = new List<AdminBarCustomModel>()
+                {
+                new AdminBarCustomModel()
+                {
+                Icon="settings",
+                Link = "/dtcms/settings/general",
+                Text = "تنظیمات"
+                }
+                };
+
+                ViewBag.AdminBarCustom = Custom;
+                }
+
+
+<vc:breadcrumb title="39" model="breadcrumbItems"></vc:breadcrumb>
+
+<!-- About Us Section Start -->
+<div class="about-us">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6 order-lg-1 order-2">
+                <!-- About Us Image Start -->
+                <div class="about-us-image">
+                    <!-- About Us Img Start -->
+                    <div class="about-us-img">
+                        <figure class="image-anime">
+                            <vc:content id="42" alt="درباره دیژون"></vc:content>
+                           
+                        </figure>
+                    </div>
+                    <!-- About Us Img End -->
+                    <!-- Company Experience Box Start -->
+                    <div class="company-experience">
+                        <div class="icon-box">
+                      
+                            <img src="~/Template/images/icon-company-experience.svg" alt="">
+                        </div>
+
+                        <div class="company-experience-content">
+                            <h3><span class="counter"><vc:content id="40"></vc:content></span>+ <vc:content id="41"></vc:content></h3>
+                        </div>
+                    </div>
+                    <!-- Company Experience Box End -->
+                    <!-- About Author Image Start -->
+                    <div class="about-author-img">
+                        <figure class="image-anime">
+                            <vc:content id="43" alt="درباره دیژون"></vc:content>
+                        </figure>
+                    </div>
+                    <!-- About Author Image End -->
+                </div>
+                <!-- About Us Image End -->
+            </div>
+
+            <div class="col-lg-6  order-lg-2 order-1">
+                <!-- About Us Content Start -->
+                <div class="about-us-content">
+                    <!-- Section Title Start -->
+                    <div class="section-title">
+
+                        <vc:content id="44" tag="h3" class="wow fadeInUp"></vc:content>
+ 
+                        <h2 class=" " data-cursor="-opaque">
+                            <vc:content id="45"></vc:content>
+                            <span><vc:content id="46"></vc:content></span>
+                        </h2>
+
+                        <vc:content id="47" tag="p" attr="data-wow-delay='0.2s'"></vc:content>
+
+                      
+                    </div>
+                    <!-- Section Title End -->
+                    <!-- About Content List Start -->
+                    <div class="about-content-list wow fadeInUp" data-wow-delay="0.4s">
+                        <ul>
+                            <li><vc:content id="48"></vc:content></li>
+                            <li><vc:content id="49"></vc:content></li>
+                            <li><vc:content id="50"></vc:content></li>
+                        </ul>
+                    </div>
+                    <!-- About Content List End -->
+               
+                </div>
+                <!-- About Us Content End -->
+            </div>
+
+
+        </div>
+    </div>
+</div>
+<!-- About Us Section End -->
+<!-- Our Approach Section Start -->
+<div class="our-approach">
+    <div class="container">
+       
+
+        <div class="row">
+            <div class="col-lg-12">
+                <!-- Our Approch Tab Start -->
+                <div class="our-approch-tab">
+              
+                    <!-- Approch Box Start -->
+                    <div class="approch-box tab-content" id="approchTabContent">
+                        <!-- Approch Item Start -->
+                        <div class="approch-item tab-pane fade show active" id="mission" role="tabpanel">
+                            <div class="row align-items-center">
+                                <div class="col-lg-6">
+                                    <!-- Approch Tab Content Start -->
+                                    <div class="approch-tab-content">
+                                        <!-- Section Title Start -->
+                                        <div class="section-title">
+
+
+                                            <vc:content id="51" tag="h3" class="wow fadeInUp"></vc:content>
+                                            <h2 class=" " data-cursor="-opaque"><vc:content id="52"></vc:content></h2>
+                                            <vc:content id="53" tag="p" attr="data-wow-delay='0.2s'"></vc:content>
+                                        </div>
+                                        <!-- Section Title End -->
+                                        <!-- Approch Tab Content List Start -->
+                                        <div class="approch-tab-content-list wow fadeInUp" data-wow-delay="0.4s">
+                                            <ul>
+                                                <li><vc:content id="54"></vc:content></li>
+                                                <li><vc:content id="55"></vc:content></li>
+                                                <li><vc:content id="56"></vc:content></li>
+                                            </ul>
+                                        </div>
+                                        <!-- Approch Tab Content List End -->
+                                    </div>
+                                    <!-- Approch Tab Content End -->
+                                </div>
+                                <div class="col-lg-6">
+                                    <!-- Approch Tab Image Start -->
+                                    <div class="approch-tab-image">
+                                        <figure class="image-anime">
+
+
+                                            <vc:content id="57" alt="درباره دیژون"></vc:content>
+ 
+                                        </figure>
+                                    </div>
+                                    <!-- Approch Tab Image End -->
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Approch Item End -->
+                 
+                    </div>
+                    <!-- Approch Box End -->
+                </div>
+                <!-- Our Approch Tab End -->
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Our Approach Section End -->
+<!-- Daily Offer Section Start -->
+<div class="daily-offer">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <!-- Daily Offer Image Start -->
+                <div class="daily-offer-image">
+                    <div class="daily-offer-img">
+                        <figure>
+                            <vc:content id="63" alt="درباره دیژون"></vc:content>
+                           
+                        </figure>
+                    </div>
+
+                    <!-- Delicious Burger Box Start -->
+                    <div class="delicious-burger-box">
+                        <div class="delicious-burger-title">
+                            <h3><vc:content id="58"></vc:content> </h3>
+                        </div>
+                        <div class="delicious-burger-rating">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <div class="delicious-burger-list">
+                            <ul>
+                                <li><vc:content id="59"></vc:content>  </li>
+                                <li><vc:content id="60"></vc:content>  </li>
+                                <li><vc:content id="61"></vc:content>  </li>
+                                <li><vc:content id="62"></vc:content>  </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <!-- Delicious Burger Box End -->
+                </div>
+                <!-- Daily Offer Image End -->
+            </div>
+
+            <div class="col-lg-6">
+                <!-- Daily Offer Content Start -->
+                <div class="daily-offer-content">
+                    <!-- Section Title Start -->
+                    <div class="section-title">
+                        <vc:content id="64" tag="h3" class="wow fadeInUp"></vc:content>
+                      
+                        <h2 class=" " data-cursor="-opaque"> <vc:content id="65"></vc:content>  </h2>
+                        <vc:content id="66" tag="p" attr="data-wow-delay='0.2s'"></vc:content>
+                    </div>
+                    <!-- Section Title End -->
+                    <!-- Daily Offer List Start -->
+                    <div class="daily-offer-list wow fadeInUp" data-wow-delay="0.4s">
+                        <ul>
+                            <li><vc:content id="67"></vc:content>  </li>
+                            <li><vc:content id="68"></vc:content>  </li>
+                            <li><vc:content id="69"></vc:content>  </li>
+                    
+                        </ul>
+                    </div>
+                    <!-- Daily Offer List End -->
+                    <!-- Daily Offer Button Start -->
+                    <!-- <div class="daily-offer-btn wow fadeInUp" data-wow-delay="0.6s">
+                        <a href="contact.html" class="btn-default">book table</a>
+                        <a href="menu.html" class="btn-default btn-highlighted">explore menu</a>
+                    </div> -->
+                    <!-- Daily Offer Button End -->
+                </div>
+                <!-- Daily Offer Content End -->
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Daily Offer Section End -->
+<!-- Intro Video Section Start -->
+ <vc:video-intro></vc:video-intro>
+<!-- Intro Video Section End -->
+
+<vc:team-slider></vc:team-slider>

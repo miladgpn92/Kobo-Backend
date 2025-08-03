@@ -1,0 +1,44 @@
+﻿@using SharedModels.Dtos.Shared;
+
+@{
+    int index = 0;
+}
+
+@model List<FaqSelectDto>
+
+
+<div class="accordion-wrapper has_fade_anim" data-delay="0.45">
+    <div class="accordion accordion-flush" id="accordionFlushExample">
+
+        @foreach (var item in Model)
+        {
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="flush-heading-@item.Id">
+                    <button class="accordion-button @(index== 0 ? "":"collapsed") " type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapse-@item.Id" aria-expanded="false" aria-controls="flush-collapseOne">
+                       @item.Title
+                    </button>
+                </h2>
+                <div id="flush-collapse-@item.Id" class="accordion-collapse collapse @(index== 0 ? "show":"")" aria-labelledby="flush-headingOne" data-bs-parent="#accordionFlushExample">
+                    <div class="accordion-body">
+                       @Html.Raw(item.Description)
+                        <br>
+                        @if (!string.IsNullOrEmpty(item.CTAText))
+                        {
+                            <a href="@item.CTALink">
+                             @item.CTAText
+                                <img class="show-light" src="~/Template/assets/imgs/icon/arrow-right-half.webp" alt="icon image">
+                                <img class="show-dark" src="~/Template/assets/imgs/icon/arrow-right-half-light.webp" alt="icon image">
+                            </a>
+
+                        }
+                  
+                    </div>
+                </div>
+            </div>
+            index++;
+        }
+
+        
+
+    </div>
+</div>

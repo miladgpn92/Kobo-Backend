@@ -1,0 +1,141 @@
+﻿@page
+@using Web.Pages.Template.Components.CommonComponent.AdminBar;
+@model Web.Pages.ContactUsModel
+
+@{
+    List<BreadcrumbItem> breadcrumbItems = new List<BreadcrumbItem>()
+    {
+         new BreadcrumbItem()
+        {
+         Title="75",
+         Link="#"
+        }
+    };
+
+    List<AdminBarCustomModel>? Custom = new List<AdminBarCustomModel>()
+    {
+        new AdminBarCustomModel()
+        {
+            Icon="settings",
+Link = "/dtcms/settings",
+Text = "تنظیمات"
+        }
+    };
+
+    ViewBag.AdminBarCustom = Custom;
+
+}
+
+<vc:breadcrumb title="75" model="@breadcrumbItems"></vc:breadcrumb>
+
+
+<!-- Page Contact Us Start -->
+<div class="page-contact-us">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <!-- Contect Us Content Start -->
+                <div class="contact-us-content">
+                    <!-- Section Title Start -->
+                    <div class="section-title">
+
+                        <vc:content id="76" tag="h3" class="wow fadeInUp"></vc:content>
+ 
+                        <h2 class="" data-cursor="-opaque"><vc:content id="77"></vc:content>   <span><vc:content id="78"></vc:content>    </span></h2>
+                        <vc:content id="79" tag="p" attr="data-wow-delay='0.2s'"></vc:content>
+                    </div>
+                    <!-- Section Title End -->
+                    <!-- Contact Info List Start -->
+                    <div class="contact-info-list wow fadeInUp" data-wow-delay="0.4s">
+                        <ul>
+                            <li>
+                                <p><a href="https://nshn.ir/?lat=@Model.Setting.Latitude&lng=@Model.Setting.Longitude" target="_blank">  آدرس ما: @Model.Setting.Address <small>مسیریابی</small></a></p>
+
+                            </li>
+                            <li>
+                                <a href="tel:@Model.Setting.Tell">
+                                    شماره تماس: @Model.Setting.Tell
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                    <!-- Contact Info List End -->
+                    <!-- Contact Social List Start -->
+                    <div class="contact-social-list wow fadeInUp" data-wow-delay="0.6s">
+                        <ul>
+                            @if (!string.IsNullOrEmpty(Model.GlobalSetting.InstagramLink))
+                            {
+                                <li><a href="@Model.GlobalSetting.InstagramLink"><i class="fa-brands fa-instagram"></i></a></li>
+                            }
+                            @if (!string.IsNullOrEmpty(Model.GlobalSetting.TelegramLink))
+                            {
+                                <li><a href="@Model.GlobalSetting.TelegramLink"><i class="fa-brands fa-telegram"></i></a></li>
+                            }
+                        </ul>
+                    </div>
+                    <!-- Contact Social List End -->
+                </div>
+                <!-- Contect Us Content End -->
+            </div>
+
+            <div class="col-lg-6">
+                <!-- Hero Images Start -->
+                <div class="hero-images">
+                    <!-- Hero Image Start -->
+                    <div class="hero-image">
+                        <figure class="image-anime">
+                           <vc:content id="81" alt="تماس با دیژون"></vc:content> 
+                        </figure>
+                    </div>
+                    <!-- Hero Image End -->
+                    <!-- Hero Circle Image Start -->
+                    <div class="hero-circle-img-1">
+                        <figure class="image-anime">
+                            <vc:content id="82" alt="تماس با دیژون"></vc:content> 
+                        </figure>
+                    </div>
+                    <!-- Hero Circle Image End -->
+                    <!-- Hero Circle Image Start -->
+                    <div class="hero-circle-img-2">
+                        <figure class="image-anime">
+                          <vc:content id="83" alt="تماس با دیژون"></vc:content> 
+                        </figure>
+                    </div>
+                    <!-- Hero Circle Image End -->
+                </div>
+                <!-- Hero Images End -->
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Page Contact Us End -->
+
+                        <!-- Google Map Start -->
+    <div class="google-map">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-lg-12">
+                    <!-- Google Map Start -->
+                    <div class="google-map-iframe">
+                         <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d544.9199096359915!2d52.368212757883654!3d36.467456583368445!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3f8f992b132ed655%3A0xaccd9b0e7250c5a2!2z2K_bjNqY2YjZhg!5e1!3m2!1sfa!2sde!4v1749116413051!5m2!1sfa!2sde" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                         <div class="navigation-buttons">
+                            <a href="https://www.google.com/maps/dir/?api=1&destination=@Model.Setting.Latitude,@Model.Setting.Longitude" target="_blank" class="nav-btn google-maps">
+                                <img src="~/Template/images/Dijon/googleMaps.svg" alt="">
+                                گوگل مپ
+                            </a>
+                        <a href="https://neshan.org/maps/@Model.Setting.Latitude,@Model.Setting.Longitude,15z" target="_blank" class="nav-btn neshan">
+                                <img src="~/Template/images/Dijon/neshan.svg" alt="">
+
+                            </a>
+                        <a href="https://balad.ir/location?latitude=@Model.Setting.Latitude&longitude=@Model.Setting.Longitude" target="_blank" class="nav-btn balad">
+                                <img src="~/Template/images/Dijon/balad.svg" alt="بلد">
+                                
+                            </a>
+                         </div>
+                    </div>
+                    <!-- Google Map End -->
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Google Map End -->

@@ -1,0 +1,25 @@
+﻿@model TestimonialCartVCModel
+
+<div class="testimonial-box">
+    <div class="content">
+        <span class="rating">
+            <img src="~/Template/assets/imgs/icon/star-5.webp" alt="icon">
+            <img src="~/Template/assets/imgs/icon/star-5.webp" alt="icon">
+            <img src="~/Template/assets/imgs/icon/star-5.webp" alt="icon">
+            <img src="~/Template/assets/imgs/icon/star-5.webp" alt="icon">
+            <img src="~/Template/assets/imgs/icon/star-5.webp" alt="icon">
+        </span>
+        <!-- <p class="rating-label">نظرات برند سازان</p> -->
+        <p class="text">
+          @Model.Desc
+        </p>
+        <div class="icon"><img src="~/Template/assets/imgs/icon/quote-9.webp" alt="icon"></div>
+    </div>
+    <div class="author">
+        <div class="">
+            <h2 class="name">@Model.Name</h2>
+            <span class="meta-title">@Model.Company</span>
+        </div>
+        <div class="avatar"><img src="@Model.Pic" alt="@Model.Name"></div>
+    </div>
+</div>

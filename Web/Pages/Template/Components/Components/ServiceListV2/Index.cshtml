@@ -1,0 +1,26 @@
+﻿@using SharedModels.Dtos.Shared;
+@model List<ServiceSelectDto>
+
+<div class="services__list__cards">
+
+    <div class="swiper services-slider-active">
+        <div class="swiper-wrapper">
+
+            @foreach (var item in Model)
+            {
+                <div class="swiper-slide">
+                    <a href="/service/@item.Slug" class="card">
+                        <img src="@item.ThumbPicUrl" alt="@item.Title">
+                        <h3>
+                           @item.Title
+                        </h3>
+                    </a>
+                </div>
+            }
+
+         
+          
+        </div>
+        <div class="swiper-pagination"></div>
+    </div>
+</div> 

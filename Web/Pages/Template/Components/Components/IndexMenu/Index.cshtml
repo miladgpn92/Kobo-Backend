@@ -1,0 +1,125 @@
+﻿@using Entities
+@model List<RestaurantMenuCategory>
+@{
+    int catIndex = 1;
+    int Index = 1;
+}
+<!-- Our Menu Section Start -->
+<div class="our-menu">
+    <div class="container">
+        <div class="row section-row">
+            <div class="col-lg-12">
+                <!-- Section Title Start -->
+                <div class="section-title">
+
+                    <vc:content id="15" tag="h3" class="wow fadeInUp"></vc:content>
+ 
+                    <h2 class="" data-cursor="-opaque"> <span><vc:content id="16"></vc:content></span> <vc:content id="17"></vc:content> </h2>
+                </div>
+                <!-- Section Title End -->
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-lg-12">
+                <!-- Our Menu Tab Start -->
+                <div class="our-menu-tab">
+                    <!-- Sidebar Our Menu Nav start -->
+                    <div class="our-menu-tab-nav wow fadeInUp" data-wow-delay="0.2s">
+                        <ul class="nav nav-tabs" id="myTab" role="tablist">
+
+                            @foreach (var item in Model)
+                            {
+                                <li class="nav-item" role="presentation">
+                                    <button class='nav-link @(catIndex== 1 ? "active":"")' id="item-@item.Id-tab" data-bs-toggle="tab" data-bs-target="#item-@item.Id" type="button" role="tab" aria-selected="true">@item.Title</button>
+                                </li>
+                                catIndex++;
+                            }
+                        </ul>
+                    </div>
+                    <!-- Sidebar Our Menu Nav End -->
+                    <!-- Menu Box Start -->
+                    <div class="tab-content" id="myTabContent">
+
+                        @foreach (var item in Model)
+                        {
+                            <!-- Menu Item Start -->
+                            <div class="tab-pane fade show @(Index== 1 ? "active":"")" id="item-@item.Id" role="tabpanel">
+                                <div class="row align-items-center">
+                                    <div class="col-lg-12">
+
+                                        <!-- Our Menu List Start -->
+                                        <div class="our-menu-list">
+
+                                            @foreach (var menu in item.RestaurantMenus.OrderByDescending(a=> a.Order).ThenByDescending(a=> a.Id))
+                                            {
+                                                <!-- Our Menu Item Start -->
+                                                <div class="our-menu-item">
+                                                    <!-- Our Menu Image Start -->
+                                                    <div class="our-menu-image">
+                                                        <figure>
+                                                            @if (!string.IsNullOrEmpty(menu.PicUrl))
+                                                            {
+                                                                <img src="@menu.PicUrl" alt="@menu.Title">
+                                                            }
+                                                            else
+                                                            {
+                                                                <img src="~/Template/images/no-pic-menu.svg" alt="@menu.Title">
+                                                            }
+                                                          
+                                                        </figure>
+                                                    </div>
+                                                    <!-- Our Menu Image End -->
+                                                    <!-- Menu Item Body Start -->
+                                                    <div class="menu-item-body">
+                                                        <!-- Menu Item Title Start -->
+                                                        <div class="menu-item-title">
+                                                            <h3>@menu.Title  </h3>
+                                                            <hr>
+                                                            <span> @menu.Price</span>
+                                                        </div>
+                                                        <!-- Menu Item Title End -->
+                                                        <!-- Menu Item Content Start -->
+                                                        <div class="menu-item-content">
+                                                            <p>
+                                                                @menu.Description
+                                                            </p>
+                                                        </div>
+                                                        <!-- Menu Item Content End -->
+                                                    </div>
+                                                    <!-- Menu Item Body End -->
+                                                </div>
+                                                <!-- Our Menu Item End -->
+                                            }
+
+
+
+                                        </div>
+                                        <!-- Our Menu List End -->
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Menu Item End -->
+
+                            Index++;
+                        }
+
+                  
+                    </div>
+                    <!-- Approch Box End -->
+                </div>
+                <!-- Our Approch Tab End -->
+            </div>
+
+            <div class="col-lg-12">
+                <!-- Section Footer Text Start -->
+                <div class="section-footer-text wow fadeInUp" data-wow-delay="0.4s">
+                    <vc:content id="18" tag="p"></vc:content>
+                   
+                </div>
+                <!-- Section Footer Text End -->
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Our Menu Section End -->

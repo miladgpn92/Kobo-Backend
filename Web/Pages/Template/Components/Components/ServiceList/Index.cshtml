@@ -1,0 +1,39 @@
+﻿@using SharedModels.Dtos.Shared;
+@model List<ServiceSelectDto>
+@{
+    int index = 1;
+}
+
+<div class="services-wrapper-box">
+    <div class="services-wrapper">
+
+        @foreach (var item in Model)
+        {
+            <div class="has_fade_anim">
+                <a href="/service/@item.Slug">
+                    <div class="service-box">
+                        <span class="number">@index</span>
+                        <div class="content">
+                            <h3 class="title">
+                                @item.Title
+                            </h3>
+                            <div class="content-last">
+                                <p class="text">
+                               @item.ShortDesc
+                                </p>
+
+                            </div>
+                        </div>
+                        <div class="icon">
+                            <img class="show-light" src="@item.IconPicDarkUrl" alt="icon - @item.Title">
+                            <img class="show-dark" src="@item.IconPicLightUrl" alt="icon - @item.Title">
+                        </div>
+                    </div>
+                </a>
+            </div>
+            index++;
+        }
+
+      
+    </div>
+</div>

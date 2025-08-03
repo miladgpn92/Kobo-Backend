@@ -1,0 +1,43 @@
+﻿@page
+@model Web.Pages.TeamModel
+@{
+    double Delay = 0.15;
+}
+
+@{
+    List<BreadcrumbItem> breadcrumbItems = new List<BreadcrumbItem>()
+    {
+         new BreadcrumbItem()
+        {
+         Title="38",
+         Link="#"
+        }
+    };
+
+    ViewBag.AdminBarList = true;
+    ViewBag.AdminBarAdd = true;
+    ViewBag.AdminBarRoute = "team";
+}
+
+<vc:breadcrumb title="38" model="breadcrumbItems"></vc:breadcrumb>
+
+<!-- Page Team Start -->
+<div class="page-team">
+    <div class="container">
+        <div class="row">
+
+            @foreach (var item in Model.Items)
+            {
+                <div class="col-lg-3 col-md-6">
+                    <vc:team-card title="@item.FullName" job="@item.JobPosition" pic="@item.PicUrl" delay="@Delay"></vc:team-card>
+
+                </div>
+                Delay = Delay + 0.15;
+            }
+
+ 
+ 
+        </div>
+    </div>
+</div>
+<!-- Page Team End -->
